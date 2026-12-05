@@ -4,6 +4,7 @@ import java.io.Serializable;
 
 import com.devsuperior.bds01.entities.Employee;
 
+// Trefegar os dados do usuário
 public class EmployeeDTO implements Serializable {
 	private static final long serialVersionUID = 1L;
 	

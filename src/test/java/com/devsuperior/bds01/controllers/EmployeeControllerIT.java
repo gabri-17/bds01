@@ -44,17 +44,22 @@ public class EmployeeControllerIT {
 	
 	@Test
 	public void insertShouldInsertResource() throws Exception {
-
+//		Passos para resolver o teste TDD já criado
+//		1. Criar um DTO na mão.
 		EmployeeDTO dto = new EmployeeDTO(null, "Joaquim", "joaquim@gmail.com", 1L);
-		String jsonBody = objectMapper.writeValueAsString(dto);
-		
+		String jsonBody = objectMapper.writeValueAsString(dto); // Transformar objeto java em JSON
+
+//		2. Passar na requisição do post("/employees")
 		ResultActions result =
 				mockMvc.perform(post("/employees")
 					.content(jsonBody)
 					.contentType(MediaType.APPLICATION_JSON)
 					.accept(MediaType.APPLICATION_JSON));
-		
+
+//		3. Dar o status 201
 		result.andExpect(status().isCreated());
+
+//		4. Dar que o id existe e as outras informações
 		result.andExpect(jsonPath("$.id").exists());
 		result.andExpect(jsonPath("$.name").value("Joaquim"));
 		result.andExpect(jsonPath("$.email").value("joaquim@gmail.com"));
